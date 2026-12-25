@@ -21,3 +21,11 @@ echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.defau
 # Add luci-theme-vantage
 git clone https://github.com/anothaDev/luci-theme-vantage package/luci-theme-vantage
 
+# 添加 honk + luci-app-honk（仅取所需目录）
+git clone --depth 1 https://github.com/kenzok8/openwrt-honk /tmp/openwrt-honk-src
+mv /tmp/openwrt-honk-src/honk /tmp/openwrt-honk-src/luci-app-honk package/
+
+# 添加 v2ray-geoip / v2ray-geosite 依赖（v2ray-geodata 包，仅取该目录）
+git clone --depth 1 --filter=blob:none --sparse https://github.com/kenzok8/small /tmp/small-geodata-src
+git -C /tmp/small-geodata-src sparse-checkout set v2ray-geodata
+mv /tmp/small-geodata-src/v2ray-geodata package/
