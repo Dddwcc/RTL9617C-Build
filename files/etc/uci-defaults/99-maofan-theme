@@ -1,0 +1,6 @@
+#!/bin/sh
+# 默认启用 MaoFan 主题（保留手动切换的可能：仅首次生效，已注册过则只设 mediaurlbase）
+uci -q get luci.themes.Maofan >/dev/null 2>&1 || uci -q set luci.themes.Maofan=/luci-static/maofan
+uci -q set luci.main.mediaurlbase=/luci-static/maofan
+uci commit luci
+exit 0

@@ -29,3 +29,8 @@ mv /tmp/openwrt-honk-src/honk /tmp/openwrt-honk-src/luci-app-honk package/
 git clone --depth 1 --filter=blob:none --sparse https://github.com/kenzok8/small /tmp/small-geodata-src
 git -C /tmp/small-geodata-src sparse-checkout set v2ray-geodata
 mv /tmp/small-geodata-src/v2ray-geodata package/
+
+# 添加 MaoFan 主题与仪表盘（luci-theme/luci-app/maofan-data/maofan-stun）
+git clone --depth 1 https://github.com/huladabang/luci-theme-maofan /tmp/luci-theme-maofan-src
+mkdir -p package/maofan
+cp -r /tmp/luci-theme-maofan-src/packages/. package/maofan/
